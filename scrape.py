@@ -10,5 +10,5 @@ resp.raise_for_status()
 soup = BeautifulSoup(resp.text, "html.parser")
 items = [el.get_text(strip=True) for el in soup.select(SELECTOR)]
 
-with open("1", "w", encoding="utf-8") as f:
+with open("server", "w", encoding="utf-8") as f:
     f.write("\n".join(items))
