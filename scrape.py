@@ -1,9 +1,6 @@
-import re
 import requests
-from bs4 import BeautifulSoup
 
 URL = "https://kinghd.info/oscamfree.php"
-
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -13,22 +10,13 @@ HEADERS = {
 }
 
 resp = requests.get(URL, headers=HEADERS, timeout=30)
-resp.raise_for_status()
+print("Status:", resp.status_code)
+print("Length:", len(resp.text))
+print("Has kinghd.info:", "kinghd.info" in resp.text)
+print("Has C: :", "C:" in resp.text)
 
-soup = BeautifulSoup(resp.text, "html.parser")
-
-# نجمع النصوص من العناصر (input, code, pre, div, span, td, p...)
-candidates = []
-for el in soup.find_all(["input", "textarea", "code", "pre", "div", "span", "p", "td", "li"]):
-    val = el.get("value") if el.name in ("input", "textarea") else el.get_text(" ", strip=True)
-    if not val:
-        continue
-    cleaned = re.sub(r"\s+", " ", val).strip()
-    # مطابقة السطر اللي يبدأ بـ C: ويتبعه هوست وبورت وبيانات
-    if re.match(r"^C:\s+\S+\s+\d+\s+\S+\s+\S+", cleaned):
-        candidates.append(cleaned)
-
-line = candidates[0] if candidates else ""
-
-with open("server", "w", encoding="utf-8") as f:
-    f.write(line)
+idx = resp.text.find("kinghd.info")
+if idx != -1:
+    print("Snippet around kinghd.info:")
+    print(resp.text[max(0, idx - 200):idx + 200])
+    
