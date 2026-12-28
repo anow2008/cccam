@@ -10,6 +10,7 @@ https://cccamiptv.tv/cccamfree/#page-content
 https://cccam.net/freecccam
 https://cccamia.com/cccam-free/
 https://cccamhub.com/cccamfree/
+https://kinghd.info/test2.php
 https://cccamgalaxy.com/
 https://cccamfree48h.yolasite.com/server-2.php
 https://raw.githubusercontent.com/levi-45/free-cccam/main/servers.txt
