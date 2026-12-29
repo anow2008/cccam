@@ -6,14 +6,7 @@ CCCAM_CFG="/etc/tuxbox/config/CCcam.cfg"
 URLS="
 https://cccam-premium.pro/free-cccam/
 https://cccamsate.com/free
-https://cccamiptv.tv/cccamfree/#page-content
-https://cccam.net/freecccam
-https://cccamia.com/cccam-free/
-https://cccamhub.com/cccamfree/
-https://kinghd.info/test2.php
-https://cccamgalaxy.com/
 https://cccamfree48h.yolasite.com/server-2.php
-https://raw.githubusercontent.com/levi-45/free-cccam/main/servers.txt
 "
 
 YESTERDAY=$(python3 -c "from datetime import datetime, timedelta; print((datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d'))" 2>/dev/null || python -c "from datetime import datetime, timedelta; print((datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d'))" 2>/dev/null)
