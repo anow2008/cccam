@@ -7,6 +7,7 @@ URLS="
 https://cccam-premium.pro/free-cccam/
 https://cccamsate.com/free
 https://cccamfree48h.yolasite.com/server-2.php
+https://renew-forever.com/cccam-generator/?srsltid=AY6E960vsIDJqhdCgwoztaVk9Qlv4Mv5sVHhRQqeyHh6XXi0x1ALcIZe
 "
 
 YESTERDAY=$(python3 -c "from datetime import datetime, timedelta; print((datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d'))" 2>/dev/null || python -c "from datetime import datetime, timedelta; print((datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d'))" 2>/dev/null)
